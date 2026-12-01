@@ -1,4 +1,5 @@
 import heapq
+from math import prod
 from operator import itemgetter
 from pathlib import Path
 
@@ -18,11 +19,11 @@ def build_dict():
 
 def func1(d):
     largest = heapq.nlargest(3, d.items(), key=itemgetter(1))
-    return largest[0][0] * largest[1][0] * largest[2][0]
+    return prod(ident for ident, _ in largest)
 
 def func2(d):
     smallest = heapq.nsmallest(3, d.items(), key=itemgetter(1))
-    return smallest[0][0] * smallest[1][0] * smallest[2][0]
+    return prod(ident for ident, _ in smallest)
 
 if __name__ == '__main__':
     ids = build_dict()
