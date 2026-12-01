@@ -4,23 +4,27 @@ from math import prod
 from operator import itemgetter
 from pathlib import Path
 
-cwd = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+input_path = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+lines = input_path.read_text(encoding="utf-8").splitlines()
+ids = list(map(int, lines))
 
-with open(cwd, encoding="utf-8") as f:
-    lines = [int(line.rstrip("\n")) for line in f]
 
-def build_dict():
-    return Counter(lines)
+def count_ids():
+    return Counter(ids)
 
-def func1(d):
-    largest = heapq.nlargest(3, d.items(), key=itemgetter(1))
+
+def func1(counted):
+    largest = heapq.nlargest(3, counted.items(), key=itemgetter(1))
     return prod(ident for ident, _ in largest)
 
-def func2(d):
-    smallest = heapq.nsmallest(3, d.items(), key=itemgetter(1))
+
+def func2(counted):
+    smallest = heapq.nsmallest(3, counted.items(), key=itemgetter(1))
     return prod(ident for ident, _ in smallest)
 
-if __name__ == '__main__':
-    ids = build_dict()
-    print(f'Solution Part A: {func1(ids)}')
-    print(f'Solution Part B: {func2(ids)}')
+
+if __name__ == "__main__":
+    counted_ids = count_ids()
+    print(f"Solution Part A: {func1(counted_ids)}")
+    print(f"Solution Part B: {func2(counted_ids)}")
+
