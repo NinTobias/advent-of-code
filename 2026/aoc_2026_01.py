@@ -1,4 +1,5 @@
 import heapq
+from collections import Counter
 from math import prod
 from operator import itemgetter
 from pathlib import Path
@@ -9,13 +10,7 @@ with open(cwd, encoding="utf-8") as f:
     lines = [int(line.rstrip("\n")) for line in f]
 
 def build_dict():
-    dictionary = {}
-    for ident in lines:
-        if ident in dictionary :
-            dictionary [ident] += 1
-        else:
-            dictionary [ident] = 1
-    return dictionary 
+    return Counter(lines)
 
 def func1(d):
     largest = heapq.nlargest(3, d.items(), key=itemgetter(1))
