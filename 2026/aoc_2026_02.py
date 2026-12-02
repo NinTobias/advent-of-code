@@ -1,9 +1,10 @@
 from pathlib import Path
 
-input_path = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
-translations = {"r": "1", "o": "2", "y": "3", "g": "4", "b": "5", "v": "6"}
-instr = [int(char) for char in ("r" + input_path.read_text(encoding="utf-8"))
-        .translate(str.maketrans(translations))]
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+TRANSLATIONS = {"r": "1", "o": "2", "y": "3", "g": "4", "b": "5", "v": "6"}
+
+raw = "r" + INPUT_PATH.read_text(encoding="utf-8")
+instr = [int(char) for char in raw.translate(str.maketrans(TRANSLATIONS))]
 
 
 def total_distance(instructions):
