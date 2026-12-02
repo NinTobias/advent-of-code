@@ -4,7 +4,7 @@ input_path = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 translations = {"r": "1", "o": "2", "y": "3", "g": "4", "b": "5", "v": "6"}
 instr = [int(char) for char in ("r" + input_path.read_text(encoding="utf-8"))
         .translate(str.maketrans(translations))]
-sorted_instr = sorted(instr, reverse=True)
+sorted_instr = sorted(instr, key=lambda c: (1 - c) % 6)
 
 
 def func1():
