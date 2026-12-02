@@ -3,37 +3,34 @@ from pathlib import Path
 INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
 raw = INPUT_PATH.read_text(encoding="utf-8").split()
-banks = [int(bank) for bank in raw]
+initial_banks = [int(bank) for bank in raw]
 
 
 def cyclic_add(lst):
     lst = lst.copy()
-    max_value = max(lst)
-    max_index = lst.index(max_value)
-    lst[max_index] = 0
-    for i in range(1, max_value + 1):
-        lst[(max_index + i) % len(lst)] += 1
+    i = lst.index(m := max(lst))
+    lst[i] = 0
+    for j in range(1, m + 1):
+        lst[(i + j) % len(lst)] += 1
     return lst
 
 
-def redistribute_banks(lst, only_cycle=False):
-    check_set = [lst]
-    while True:
-        cycled = cyclic_add(lst)
-        if cycled not in check_set:
-            check_set.append(cycled)
-            lst = cycled
-        else:
-            check_set.append(cycled)
-            return len(check_set) - 1 - only_cycle * check_set.index(cycled)
+def redistribute_banks(banks, cycle_only: bool):
+    seen_at = {}
+    cycles = 0
+    while (state := tuple(banks)) not in seen_at:
+        seen_at[state] = cycles
+        banks = cyclic_add(banks)
+        cycles += 1
+    return cycles - seen_at[state] if cycle_only else cycles
         
 
 def func1():
-    return redistribute_banks(banks, only_cycle=True)
+    return redistribute_banks(initial_banks, cycle_only=False)
 
 
 def func2():
-    return redistribute_banks(banks, only_cycle=False)
+    return redistribute_banks(initial_banks, cycle_only=True)
 
 
 if __name__ == "__main__":
