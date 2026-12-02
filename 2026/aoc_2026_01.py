@@ -4,8 +4,8 @@ from math import prod
 from operator import itemgetter
 from pathlib import Path
 
-input_path = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
-lines = input_path.read_text(encoding="utf-8").splitlines()
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 ids = list(map(int, lines))
 
 
