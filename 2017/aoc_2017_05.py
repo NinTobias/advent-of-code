@@ -6,26 +6,24 @@ raw = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 lines = [int(line) for line in raw]
 
 
-def func1():
+def run_simulation(threshold):
     line = lines.copy()
     current = count = 0
-    while 0 <= current < len(line):
+    length = len(line)
+    while 0 <= current < length:
         offset = line[current]
-        line[current] += 1
+        line[current] += -1 if offset >= threshold else 1
         current += offset
         count += 1
     return count
+
+
+def func1():
+    return run_simulation(float("inf"))
 
 
 def func2():
-    line = lines.copy()
-    current = count = 0
-    while 0 <= current < len(line):
-        offset = line[current]
-        line[current] += -1 if offset >= 3 else 1
-        current += offset
-        count += 1
-    return count
+    return run_simulation(3)
 
 
 if __name__ == "__main__":
