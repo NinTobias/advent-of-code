@@ -40,9 +40,7 @@ def func2():
         if len(set(sums_of_children)) == 1:
             continue
         zipped = list(zip(children, sums_of_children))
-        print(zipped)
         different, difference = find_different(sums_of_children)
-        print(nodes[zipped[different][0]])
         return(nodes[zipped[different][0]][0] - difference) 
 
 
