@@ -1,10 +1,10 @@
 from pathlib import Path
 
-cwd = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd, encoding="utf-8") as f:
-    lines = [line.rstrip('\n') for line in f]
-    ranges, ids = lines[:lines.index("")], lines[lines.index("")+1:]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
+ranges, ids = lines[: lines.index("")], lines[lines.index("") + 1 :]
+
 
 def func1():
     parsed_ranges = []
@@ -17,6 +17,7 @@ def func1():
         if any(start <= value <= stop for start, stop in parsed_ranges):
             count += 1
     return count
+
 
 def func2():
     total_ranges = []
@@ -33,16 +34,12 @@ def func2():
         if start <= current_end + 1:
             current_end = max(current_end, end)
         else:
-            total_elements += (current_end - current_start + 1)
+            total_elements += current_end - current_start + 1
             current_start, current_end = start, end
-    total_elements += (current_end - current_start + 1)
+    total_elements += current_end - current_start + 1
     return total_elements
 
 
-
-
-
-
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

@@ -1,11 +1,10 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f]
-    formated_lines = [[int(num) for num in line.split()] for line in lines]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
+formated_lines = [[int(num) for num in line.split()] for line in lines]
+
 
 def helper_func(line: list[int]) -> bool:
     """
@@ -20,23 +19,24 @@ def helper_func(line: list[int]) -> bool:
               specified difference between consecutive elements, False otherwise.
     """
     # Check if the sequence is strictly increasing or strictly decreasing
-    is_increasing = all(1 <= line[i+1] - line[i] <= 3 for i in range(len(line) - 1))
-    is_decreasing = all(1 <= line[i] - line[i+1] <= 3 for i in range(len(line) - 1))
+    is_increasing = all(1 <= line[i + 1] - line[i] <= 3 for i in range(len(line) - 1))
+    is_decreasing = all(1 <= line[i] - line[i + 1] <= 3 for i in range(len(line) - 1))
     return is_increasing or is_decreasing
 
 
-def func1(): 
+def func1():
     """
     Processes a list of formatted lines and returns the count of lines that satisfy a certain condition.
 
-    The function iterates over each line in the global variable `formated_lines` and applies the `helper_func` 
-    to determine if the line meets the specified condition. It then sums up the total number of lines that 
+    The function iterates over each line in the global variable `formated_lines` and applies the `helper_func`
+    to determine if the line meets the specified condition. It then sums up the total number of lines that
     meet this condition.
 
     Returns:
         int: The count of lines that satisfy the condition defined by `helper_func`.
     """
     return sum(1 for line in formated_lines if helper_func(line))
+
 
 def func2():
     """
@@ -46,10 +46,13 @@ def func2():
     Returns:
         int: The count of lines that meet the condition.
     """
-    return sum(1 for line in formated_lines if any(helper_func(line[:i] + line[i+1:]) for i in range(len(line))))
+    return sum(
+        1
+        for line in formated_lines
+        if any(helper_func(line[:i] + line[i + 1 :]) for i in range(len(line)))
+    )
 
-if __name__ == '__main__':
-    #print(formated_lines)
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
 
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

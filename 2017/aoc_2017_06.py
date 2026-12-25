@@ -23,7 +23,7 @@ def redistribute_banks(banks):
         banks = redistribute(banks)
         cycles += 1
     return cycles, cycles - seen_at[state]
-        
+
 
 def func1():
     return redistribute_banks(initial_banks)[0]

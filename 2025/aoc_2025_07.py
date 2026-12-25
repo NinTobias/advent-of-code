@@ -1,12 +1,13 @@
 from pathlib import Path
 
-cwd = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd, encoding="utf-8") as f:
-    lines = [line.rstrip('\n') for line in f]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 
-def find_start(line : str) -> int:
+
+def find_start(line: str) -> int:
     return line.find("S")
+
 
 def func1():
     start = find_start(lines[0])
@@ -19,12 +20,11 @@ def func1():
             for splitter in splitter_indecies:
                 if splitter in beam_indecies:
                     total_splits += 1
-                    beam_indecies.add(splitter-1)
-                    beam_indecies.add(splitter+1)
+                    beam_indecies.add(splitter - 1)
+                    beam_indecies.add(splitter + 1)
                     beam_indecies.remove(splitter)
             splitter_indecies = []
-    return(total_splits)
-        
+    return total_splits
 
 
 def func2():
@@ -41,16 +41,15 @@ def func2():
                     new_beam_counts[index + 1] = new_beam_counts.get(index + 1, 0) + count
                 else:
                     # passes straight through, unaffected
-                    new_beam_counts[index] = new_beam_counts.get(index, 0) + count            
+                    new_beam_counts[index] = new_beam_counts.get(index, 0) + count
             beam_counts = new_beam_counts
             splitter_indecies = []
         # if no splitters this row, beam_counts stays the same (beams just fall through)
 
     total_paths = sum(beam_counts.values())
     return total_paths
-            
 
 
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

@@ -1,11 +1,10 @@
 from math import prod
 from pathlib import Path
 
-cwd = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd, encoding="utf-8") as f:
-    lines = [line.rstrip('\n') for line in f if line.strip()]
-    cleaned_lines = [line.split() for line in lines]
+lines = [line for line in INPUT_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
+cleaned_lines = [line.split() for line in lines]
 
 
 def func1():
@@ -13,9 +12,9 @@ def func1():
     total = 0
     for *values, op in zip(*number_rows, operators):
         numbers = list(map(int, values))
-        print(numbers)
         total += sum(numbers) if op == "+" else prod(numbers)
     return total
+
 
 def func2():
     *number_rows, operators = lines
@@ -38,7 +37,7 @@ def func2():
         total += sum(group) if op == "+" else prod(group)
     return total
 
-if __name__ == '__main__':
-    print(cleaned_lines)
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

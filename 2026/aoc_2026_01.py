@@ -27,4 +27,3 @@ if __name__ == "__main__":
     counted_ids = count_ids()
     print(f"Solution Part A: {func1(counted_ids)}")
     print(f"Solution Part B: {func2(counted_ids)}")
-

@@ -1,4 +1,3 @@
-from collections import Counter
 from pathlib import Path
 
 INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
@@ -17,8 +16,7 @@ def func1():
 
 def func2():
     return sum(
-        has_no_duplicates(["".join(sorted(word)) for word in passphrase]) 
-        for passphrase in lines
+        has_no_duplicates(["".join(sorted(word)) for word in passphrase]) for passphrase in lines
     )
 
 

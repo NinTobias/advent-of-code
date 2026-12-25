@@ -1,15 +1,14 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f]
-    #pad the lines with "." to avoid index errors
-    for i in range(len(lines)):
-        lines[i] = "." + lines[i] + "."
-    #pad the top and bottom of the lines with "." to avoid index errors
-    lines.insert(0, "." * len(lines[0]))
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
+# pad the lines with "." to avoid index errors
+for i in range(len(lines)):
+    lines[i] = "." + lines[i] + "."
+# pad the top and bottom of the lines with "." to avoid index errors
+lines.insert(0, "." * len(lines[0]))
+
 
 def func1():
     def check_adjacent_symbols(y, x):
@@ -21,7 +20,8 @@ def func1():
                 except IndexError:
                     pass
         return False
-    sum = 0    
+
+    sum = 0
     current_number = ""
     has_adjacent_symbol = False
     for indy, y in enumerate(lines):
@@ -36,24 +36,15 @@ def func1():
                 if has_adjacent_symbol:
                     sum += int(current_number)
                     has_adjacent_symbol = False
-                    current_number = "" 
+                    current_number = ""
                 else:
-                    current_number = ""  
+                    current_number = ""
                     continue
     return sum
 
-def func2():
-    #TODO: finish this
-    sum = 0
-    current_number_1 = ""
-    current_number_2 = ""
-    for indy, y in enumerate(lines):
-        for indx, _ in enumerate(y): 
-            if lines[indy][indx] == "*":
-                pass
+
+# TODO: part B
 
 
-
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")

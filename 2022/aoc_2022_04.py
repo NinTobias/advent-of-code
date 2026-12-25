@@ -1,10 +1,9 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
+
 
 def func1():
     pairs = 0
@@ -17,6 +16,7 @@ def func1():
         elif int(elf1_section1) >= int(elf2_section1) and int(elf1_section2) <= int(elf2_section2):
             pairs += 1
     return pairs
+
 
 def func2():
     pairs = 0
@@ -32,6 +32,7 @@ def func2():
             pairs += 1
     return pairs
 
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

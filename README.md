@@ -1,57 +1,68 @@
 # Advent of Code
 
-Meine Lösungen für [Advent of Code](https://adventofcode.com) in Python.
-Advent of Code ist ein jährlicher Adventskalender aus Programmierrätseln, jedes Rätsel hat zwei Teile.
-Ich nutze es, um Algorithmen und sauberes Programmieren zu trainieren.
+My Python solutions to [Advent of Code](https://adventofcode.com), a yearly series of programming puzzles. Each puzzle has two parts, and the second one usually needs a more general or faster approach.
 
-## Fortschritt
+I use the puzzles to practise algorithms and data structures. I also go back and refactor solutions, which you can follow in the commit history.
 
-| Jahr | Gelöste Tage | Sterne |
-|------|--------------|--------|
-| 2025 | 10 / 12      | 20 ⭐  |
+## Selected solutions
 
-## Aufbau
+| Puzzle | Technique |
+| --- | --- |
+| [2025, day 10](2025/aoc_2025_10.py) | Bitmasks with XOR for part A, integer linear programming with SciPy for part B |
+| [2025, day 9](2025/aoc_2025_09.py) | Computational geometry: largest rectangle inside a polygon, with Shapely |
+| [2025, day 8](2025/aoc_2025_08.py) | Union-find to cluster points by distance |
+| [2025, day 7](2025/aoc_2025_07.py) | Dynamic programming to count paths without listing them |
+| [2025, day 5](2025/aoc_2025_05.py) | Sorting and merging intervals |
+| [2025, day 3](2025/aoc_2025_03.py) | Greedy choice of the largest n-digit number from a sequence of digits |
+| [2017, day 6](2017/aoc_2017_06.py) | Cycle detection with a dictionary of seen states |
+| [2017, day 5](2017/aoc_2017_05.py) | One simulation for both parts, controlled by a threshold |
 
-```
-AdventOfCode/
-├── 2025/
-│   ├── aoc_2025_01.py
-│   ├── aoc_2025_02.py
-│   ├── ...
-│   └── Inputs/          # nicht im Repository (siehe unten)
-└── requirements.txt
-```
+## Progress
 
-Jede Datei enthält `func1()` (Teil A) und `func2()` (Teil B).
+| Year | Both parts solved | One part solved |
+| --- | --- | --- |
+| [2026](2026) | 1, 2 | |
+| [2025](2025) | 1–10 | 11 |
+| [2024](2024) | 1–5, 7 | 6 |
+| [2023](2023) | 1, 2 | 3, 4 |
+| [2022](2022) | 1–6, 8 | 9 |
+| [2021](2021) | 1, 2 | 3 |
+| [2020](2020) | 1–6 | 7 |
+| [2019](2019) | 1–3 | |
+| [2018](2018) | 1–3 | |
+| [2017](2017) | 1, 2, 4–6 | 3 |
+| [2016](2016) | 3, 4, 6 | 1, 2, 5, 7 |
+| [2015](2015) | 1–5, 7 | 6 |
 
-## Ausführen
+Unfinished parts are marked with a `TODO` or left out. I restructured the scripts from before 2022 with the help of the AI assistant Claude.
+
+## Running a solution
+
+You need Python 3.9 or later.
 
 ```bash
+git clone https://github.com/NinTobias/advent-of-code.git
+cd advent-of-code
 pip install -r requirements.txt
+```
+
+Puzzle inputs are different for every user, so you need your own. Save it in the `Inputs` folder of that year, under the same name as the script. Git ignores this folder.
+
+```
+2025/
+├── Inputs/
+│   └── aoc_2025_01.txt
+└── aoc_2025_01.py
+```
+
+Then run the script:
+
+```bash
 python 2025/aoc_2025_01.py
 ```
 
-Die Puzzle-Inputs sind personalisiert und werden laut den Regeln von
-Advent of Code nicht veröffentlicht. Zum Ausführen den eigenen Input als
-`Inputs/aoc_2025_01.txt` (Name passend zur jeweiligen Python-Datei) in den Jahresordner legen.
+`func1()` solves part A and `func2()` solves part B.
 
-## Lösungen 2025 im Überblick
+## Libraries
 
-| Tag | Thema / Technik |
-|-----|-----------------|
-| 01 | Modulo-Arithmetik, Simulation eines Drehschlosses |
-| 02 | Mustererkennung in Strings, sich wiederholende Teilfolgen |
-| 03 | Greedy-Algorithmus: größte n-stellige Zahl aus einer Ziffernfolge |
-| 04 | Gitter und Nachbarschaftssuche, iterative Simulation bis zum stabilen Zustand |
-| 05 | Intervalle sortieren und zusammenführen |
-| 06 | Parsing und Transponieren von spaltenweise strukturierten Daten |
-| 07 | Simulation, Zählen von Pfaden mit Dictionaries (dynamische Programmierung) |
-| 08 | Union-Find (Disjoint Set) zum Clustern von Punkten nach Abstand |
-| 09 | Computergeometrie: größtes Rechteck mit Shapely |
-| 10 | Teil A: Bit-Manipulation (XOR) und Kombinatorik · Teil B: ganzzahlige lineare Optimierung (MILP) mit SciPy |
-
-## Technik
-
-- Python 3.9+
-- Standardbibliothek (`itertools`, `functools`, `re`, `pathlib`, `math`)
-- [NumPy](https://numpy.org), [SciPy](https://scipy.org), [Shapely](https://shapely.readthedocs.io)
+Most solutions use only the standard library. [NumPy](https://numpy.org), [SciPy](https://scipy.org) and [Shapely](https://shapely.readthedocs.io) are used where they fit the problem.

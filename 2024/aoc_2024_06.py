@@ -1,18 +1,18 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 
-DIRECTIONS = [(0, -1), (1, 0), (0, 1), (-1, 0)] # N, E, S, W
+DIRECTIONS = [(0, -1), (1, 0), (0, 1), (-1, 0)]  # N, E, S, W
+
 
 def find_starting_point():
     for y, stuff in enumerate(lines):
         for x, char in enumerate(stuff):
-            if char == '^':
+            if char == "^":
                 return y, x
+
 
 def func1():
     """
@@ -31,11 +31,13 @@ def func1():
     visited_fields = [find_starting_point()]
     # Set the initial coordinates and direction
     y, x, direction = visited_fields[0][0], visited_fields[0][1], 0
-    
+
     # Traverse the grid until a boundary or obstacle is encountered
-    while 0 <= x + DIRECTIONS[direction][0] < len(lines) and 0 <= y + DIRECTIONS[direction][1] < len(lines[0]):
+    while 0 <= x + DIRECTIONS[direction][0] < len(lines) and 0 <= y + DIRECTIONS[direction][
+        1
+    ] < len(lines[0]):
         # Check if the next position is an obstacle
-        if lines[y + DIRECTIONS[direction][1]][x + DIRECTIONS[direction][0]] == '#':
+        if lines[y + DIRECTIONS[direction][1]][x + DIRECTIONS[direction][0]] == "#":
             # Change direction clockwise
             direction = (direction + 1) % 4
         else:
@@ -44,14 +46,16 @@ def func1():
                 visited_fields.append((y, x))
             # Move to the next position
             y, x = y + DIRECTIONS[direction][1], x + DIRECTIONS[direction][0]
-    
+
     # Return the number of unique fields visited plus one (the ending point)
     return len(visited_fields) + 1
 
+
 def func2():
+    # TODO: place each new obstacle on the map and send the guard back to the start
     """
     Simulates a path traversal on a grid and returns the total number of ways to get stuck in
-    an infinite loop by adding an additional obstacle. 
+    an infinite loop by adding an additional obstacle.
 
     The function starts from a given starting point and moves in a specified direction
     until it encounters a boundary or an obstacle ('#'). When an obstacle is encountered,
@@ -74,14 +78,16 @@ def func2():
             if y_obstacle == y and x_obstacle == x:
                 continue
             # Skip the obstacle if it is already an obstacle
-            if lines[y_obstacle][x_obstacle] == '#':
+            if lines[y_obstacle][x_obstacle] == "#":
                 continue
             # Traverse the grid until a boundary or obstacle is encountered
             visited_positions = set()
             consecutive_visits = 0
-            while 0 <= x + DIRECTIONS[direction][0] < len(lines) and 0 <= y + DIRECTIONS[direction][1] < len(lines[0]):
+            while 0 <= x + DIRECTIONS[direction][0] < len(lines) and 0 <= y + DIRECTIONS[direction][
+                1
+            ] < len(lines[0]):
                 # Check if the next position is an obstacle
-                if lines[y + DIRECTIONS[direction][1]][x + DIRECTIONS[direction][0]] == '#':
+                if lines[y + DIRECTIONS[direction][1]][x + DIRECTIONS[direction][0]] == "#":
                     # Change direction clockwise
                     direction = (direction + 1) % 4
                 else:
@@ -99,11 +105,9 @@ def func2():
                     else:
                         consecutive_visits = 0
                     visited_positions.add((y, x))
-                
-
 
     return loops
 
-if __name__ == '__main__':
-    #print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")

@@ -1,22 +1,9 @@
 from pathlib import Path
 
-cwd = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd, encoding="utf-8") as f:
-    lines = [line.rstrip('\n') for line in f]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 
-def determine_2digit_maximum_joltage(s : str) -> int:
-    """Determine the maximum 2 digit joltage that can be formed from a 
-    string of digits. Joltage is defined as the maximum n-digit 
-    number that can be formed from the digits in the string."""
-    maximum, current = 0, 0
-    p1, p2 = 0, 0
-    for i in range(len(s)):
-        for j in range(i+1, len(s)):
-            p1, p2 = s[i], s[j]
-            current = 10*int(p1) + int(p2)
-            maximum = max(maximum, current)
-            return maximum
 
 def determine_n_digit_maximum_joltage(s: str, n: int) -> int:
     start = 0
@@ -34,12 +21,15 @@ def determine_n_digit_maximum_joltage(s: str, n: int) -> int:
         start = max_pos + 1
     return int("".join(digits))
 
+
 def func1():
     return sum(determine_n_digit_maximum_joltage(line, 2) for line in lines)
+
 
 def func2():
     return sum(determine_n_digit_maximum_joltage(line, 12) for line in lines)
 
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")

@@ -8,7 +8,9 @@ instr = [int(char) for char in raw.translate(str.maketrans(TRANSLATIONS))]
 
 
 def total_distance(instructions):
-    return sum((instructions[i+1] - instructions[i]) % 6 or 6 for i in range(len(instructions)-1))
+    return sum(
+        (instructions[i + 1] - instructions[i]) % 6 or 6 for i in range(len(instructions) - 1)
+    )
 
 
 def func1():

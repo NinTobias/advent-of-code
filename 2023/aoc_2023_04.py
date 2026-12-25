@@ -1,12 +1,11 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f]
+lines = INPUT_PATH.read_text(encoding="utf-8").splitlines()
 
-def func1():    
+
+def func1():
     sum = 0
     split_step = [line[1].split("|") for line in [line.split(":") for line in lines]]
     formatted_cards = []
@@ -21,13 +20,12 @@ def func1():
         for number in card[1]:
             if number in card[0]:
                 points_of_card += 1
-        sum += 2**(points_of_card-1) if points_of_card != 0 else 0
+        sum += 2 ** (points_of_card - 1) if points_of_card != 0 else 0
     return sum
-                
 
 
 def func2():
-    #TODO: finish this
+    # TODO: finish this, inserting copies into the list while iterating does not terminate
     total_cards = 0
     split_step = [line[1].split("|") for line in [line.split(":") for line in lines]]
     formatted_cards = []
@@ -47,12 +45,11 @@ def func2():
         # since the card got evaluated, increase the total_cards counter
         total_cards += 1
         for x in range(points_of_card):
-            next_element = formatted_cards[index_card+x+1]
-            formatted_cards.insert(index_card+x, next_element)
+            next_element = formatted_cards[index_card + x + 1]
+            formatted_cards.insert(index_card + x, next_element)
 
     return total_cards
-                
 
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1()}')
-    print(f'Solution Part B: {func2()}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")

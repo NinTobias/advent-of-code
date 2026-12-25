@@ -1,4 +1,5 @@
-# AoC-Inputs nicht veröffentlichen
+# Puzzle inputs are personal and must not be published
+Inputs/
 aoc_*.txt
 
 # Python

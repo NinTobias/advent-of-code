@@ -1,26 +1,29 @@
 from pathlib import Path
-from os import path
 
-cwd = f'{Path(__file__).parent}\\Inputs\\{path.splitext(path.basename(__file__))[0]}.txt'
+INPUT_PATH = Path(__file__).parent / "Inputs" / f"{Path(__file__).stem}.txt"
 
-with open(cwd) as f:
-    lines = [line.rstrip('\n') for line in f][0]   # str
-    print(lines)
+signal = INPUT_PATH.read_text(encoding="utf-8").strip()
 
-def func1(packet_length):
+
+def find_marker(packet_length):
     block = ""
-    for index, char in enumerate(lines):
+    for index, char in enumerate(signal):
         if len(block) < packet_length:
             block += char
         elif len(set(block)) == packet_length:
             return index
         else:
             block = block[1:] + char
-    return("Gibts net :(")
+
+
+def func1():
+    return find_marker(4)
+
 
 def func2():
-    pass
+    return find_marker(14)
 
-if __name__ == '__main__':
-    print(f'Solution Part A: {func1(4)}')
-    print(f'Solution Part B: {func1(14)}')
+
+if __name__ == "__main__":
+    print(f"Solution Part A: {func1()}")
+    print(f"Solution Part B: {func2()}")
