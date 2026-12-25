@@ -21,7 +21,7 @@ I use the puzzles to practise algorithms and data structures. I also go back and
 
 | Year | Both parts solved | One part solved |
 | --- | --- | --- |
-| [2026](2026) | 1, 2 | |
+| [2026](2026) | 1, 2, 5, 11 | 3, 4 |
 | [2025](2025) | 1–10 | 11 |
 | [2024](2024) | 1–5, 7 | 6 |
 | [2023](2023) | 1, 2 | 3, 4 |
@@ -30,7 +30,7 @@ I use the puzzles to practise algorithms and data structures. I also go back and
 | [2020](2020) | 1–6 | 7 |
 | [2019](2019) | 1–3 | |
 | [2018](2018) | 1–3 | |
-| [2017](2017) | 1, 2, 4–6 | 3 |
+| [2017](2017) | 1, 2, 4–7 | 3 |
 | [2016](2016) | 3, 4, 6 | 1, 2, 5, 7 |
 | [2015](2015) | 1–5, 7 | 6 |
 

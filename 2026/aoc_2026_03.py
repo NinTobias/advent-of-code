@@ -24,7 +24,7 @@ def check_number_of_squares(grid, x_offset, y_offset):
 
 
 def func1():
-    print(traverse(lines))
+    return traverse(lines)
 
 
 def func2():

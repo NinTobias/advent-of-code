@@ -27,7 +27,7 @@ def find_different(l : list[int]):
 def func1():
     parents = {node[0] for node in stuff}
     children = {child for node in stuff for child in node[2]}
-    return set.difference(parents, children)
+    return set.difference(parents, children).pop()
 
 
 def func2():
